@@ -1,13 +1,707 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React + TS</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>💕 恋爱纪念册 · 永远爱你 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fbc8d5 0%, #ffe2e8 30%, #fff0f3 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Quicksand', 'Dancing Script', 'Poppins', system-ui, sans-serif;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            cursor: pointer;
+        }
+
+        /* 漂浮爱心 / 星星 背景 */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .float-emoji {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: floatUpSlow linear infinite;
+            opacity: 0.4;
+            user-select: none;
+        }
+
+        @keyframes floatUpSlow {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.65;
+            }
+            80% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-15vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* 主卡片 温暖甜心风格 */
+        .card {
+            position: relative;
+            z-index: 20;
+            max-width: 760px;
+            width: 100%;
+            background: rgba(255, 250, 248, 0.96);
+            backdrop-filter: blur(6px);
+            border-radius: 80px 80px 90px 90px;
+            box-shadow: 0 35px 50px rgba(160, 70, 85, 0.25), 0 12px 28px rgba(255, 110, 130, 0.3);
+            text-align: center;
+            padding: 34px 28px 50px;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 215, 220, 0.9);
+            animation: cardGlow 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes cardGlow {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 双人旋转爱心 */
+        .couple-hearts {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            font-size: 4rem;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 8px 12px rgba(200, 80, 100, 0.3));
+        }
+
+        .couple-hearts span {
+            display: inline-block;
+            animation: gentleBeat 1.5s infinite ease-in-out;
+        }
+
+        .couple-hearts span:first-child { animation-delay: 0s; }
+        .couple-hearts span:last-child { animation-delay: 0.2s; }
+
+        @keyframes gentleBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.18); text-shadow: 0 0 6px #ff6b89; }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(120deg, #b33e5c, #e76483, #ff8aaa);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            margin: 8px 0 0;
+            letter-spacing: -0.2px;
+        }
+
+        .together-badge {
+            background: #ffeef2dd;
+            backdrop-filter: blur(4px);
+            border-radius: 120px;
+            padding: 8px 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin: 15px 0 12px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #bc5a77;
+            border: 1px solid #ffbbc9;
+        }
+
+        .days-number {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: #ff577b;
+            color: white;
+            padding: 5px 22px;
+            border-radius: 70px;
+            display: inline-block;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 12px rgba(220, 70, 100, 0.5);
+            margin-left: 10px;
+        }
+
+        .love-letter {
+            background: rgba(255, 244, 240, 0.95);
+            border-radius: 56px;
+            padding: 28px 24px;
+            margin: 20px 0 28px;
+            text-align: center;
+            font-size: 1.35rem;
+            line-height: 1.55;
+            color: #3f2a30;
+            font-weight: 510;
+            font-family: 'Quicksand', sans-serif;
+            box-shadow: inset 0 1px 7px #ffdfe6, 0 12px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid #ffd2dd;
+        }
+
+        .love-letter p {
+            margin: 12px 0;
+        }
+
+        .signature {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            font-family: 'Dancing Script', cursive;
+            font-weight: bold;
+            color: #cd5f7c;
+        }
+
+        /* 互动区 */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 22px;
+            margin: 16px 0 10px;
+        }
+
+        .romantic-btn {
+            background: #ff7f9b;
+            border: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.25rem;
+            padding: 12px 32px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 6px 0 #aa4c68;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: inherit;
+        }
+
+        .romantic-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #aa4c68;
+        }
+
+        .romantic-btn:hover {
+            background: #ff607f;
+            transform: scale(0.98);
+        }
+
+        .response-panel {
+            background: #fff5f2e6;
+            backdrop-filter: blur(6px);
+            margin-top: 28px;
+            padding: 20px 16px;
+            border-radius: 70px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #bf5d7a;
+            transition: all 0.2s;
+            border: 1px solid #ffc1ce;
+        }
+
+        .reply-message {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            min-height: 70px;
+        }
+
+        footer {
+            margin-top: 28px;
+            font-size: 0.78rem;
+            color: #e493ab;
+            letter-spacing: 0.4px;
+        }
+
+        /* 烟花画布 */
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 26px 18px 40px;
+            }
+            h1 {
+                font-size: 1.9rem;
+            }
+            .love-letter {
+                font-size: 1.1rem;
+                padding: 22px 16px;
+            }
+            .romantic-btn {
+                font-size: 1rem;
+                padding: 9px 22px;
+            }
+            .couple-hearts {
+                font-size: 3rem;
+                gap: 12px;
+            }
+            .days-number {
+                font-size: 1.6rem;
+                padding: 3px 16px;
+            }
+            .together-badge {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-bg" id="floatingBg"></div>
+    <canvas id="fireworksCanvas"></canvas>
+
+    <div class="card">
+        <div class="couple-hearts">
+            <span>💗</span>
+            <span>💖</span>
+            <span>💗</span>
+        </div>
+        <h1>✨ 给 我 最 爱 的 希 希 小 朋 友 ✨</h1>
+        
+        <!-- 在一起纪念日区块，自动计算天数 -->
+        <div class="together-badge" id="togetherBadge">
+            📅 我们在一起 · 
+            <span id="daysCounter" class="days-number">---</span>
+            <span> 天</span>
+            <span>💞</span>
+        </div>
+
+        <div class="love-letter">
+            <p>🌙 亲爱的，从 <strong id="startDateShow">2026年5月27日</strong> 那天起，<br>
+            我们牵起彼此的手，将「我」和「你」变成了「我们」。</p>
+            <p>💌 你是我平凡的生活里最惊艳的幸运，<br>
+            每一个有你陪伴的日子，都像糖果一样甜到心底。<br>
+            和你在一起之后，晚风也带着温柔的旋律。<br>
+            而我的恋爱脑，也成了只属于你的专利。</p>
+            <p>🌸 今天是我们共度的第 <strong id="daysInline">---</strong> 天，<br>
+            我想再告白一次：<br>
+            <span style="font-size: 1.5rem;">💘 “ 我爱你，从始至终，岁岁年年。 ” 💘</span></p>
+            <div class="signature">—— 永远偏爱你的Maxyu ❤️</div>
+        </div>
+
+        <div class="button-group">
+            <button class="romantic-btn" id="dailyConfessionBtn">💐 再说一次我爱你 💐</button>
+            <button class="romantic-btn" id="sweetSurpriseBtn">🎁 偷偷点一下 🎁</button>
+        </div>
+
+        <div class="response-panel" id="responsePanel">
+            <div class="reply-message" id="replyMsg">
+                <span>🌹</span> 和你在一起的每一天，都是情人节 <span>🌹</span>
+            </div>
+        </div>
+        <footer>💓 每天醒来，爱你如初 · 纪念日自动记录 💓</footer>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- 核心功能：自动计算从2026.5.27到现在的天数 ----------
+            const START_DATE = new Date(2026, 4, 27); // 注意: 月份从0开始，5月是4
+            const START_DATE_STRING = "2026年5月27日";
+            
+            // 显示起始日期
+            const startDateSpans = document.querySelectorAll('#startDateShow');
+            startDateSpans.forEach(span => span.innerText = START_DATE_STRING);
+            
+            // 计算天数差值
+            function computeDaysTogether() {
+                const today = new Date();
+                // 重置时间部分，只比较日期
+                today.setHours(0, 0, 0, 0);
+                const start = new Date(START_DATE);
+                start.setHours(0, 0, 0, 0);
+                const diffTime = today - start;
+                const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+                return diffDays >= 0 ? diffDays : 0;
+            }
+            
+            function updateDaysDisplay() {
+                const days = computeDaysTogether();
+                const daysCounterSpan = document.getElementById('daysCounter');
+                const daysInlineSpan = document.getElementById('daysInline');
+                if (daysCounterSpan) daysCounterSpan.innerText = days;
+                if (daysInlineSpan) daysInlineSpan.innerText = days;
+                return days;
+            }
+            
+            // 初次加载 & 每次刷新都更新
+            updateDaysDisplay();
+            
+            // 可选：每过一天自动更新（如果页面一直开着，可定期刷新）
+            setInterval(() => {
+                updateDaysDisplay();
+            }, 60000); // 每分钟检查一次 (保证跨天后显示准确)
+            
+            // ---------- 浪漫背景漂浮元素 ----------
+            const floatingBg = document.getElementById('floatingBg');
+            const decorSymbols = ['❤️', '💖', '💗', '🌸', '🌼', '⭐', '✨', '💫', '🌺', '💞', '💓', '🍬', '🍭'];
+            
+            function createFloatingElement() {
+                const el = document.createElement('div');
+                el.classList.add('float-emoji');
+                const randomSymbol = decorSymbols[Math.floor(Math.random() * decorSymbols.length)];
+                el.innerHTML = randomSymbol;
+                const size = Math.floor(Math.random() * 26 + 14);
+                el.style.fontSize = size + 'px';
+                el.style.left = Math.random() * 100 + '%';
+                const duration = Math.random() * 10 + 8; // 8~18s
+                el.style.animationDuration = duration + 's';
+                el.style.animationDelay = Math.random() * 12 + 's';
+                el.style.opacity = Math.random() * 0.5 + 0.25;
+                floatingBg.appendChild(el);
+                el.addEventListener('animationend', () => {
+                    if(el.parentNode) el.parentNode.removeChild(el);
+                    createFloatingElement();
+                });
+            }
+            // 初始生成35个左右漂浮元素
+            for(let i=0; i<36; i++) {
+                createFloatingElement();
+            }
+            
+            // ---------- 浪漫烟花系统 ----------
+            const canvas = document.getElementById('fireworksCanvas');
+            let ctx = canvas.getContext('2d');
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let particles = [];
+            let animationId = null;
+            
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            
+            class Particle {
+                constructor(x, y, color, radius, velocity) {
+                    this.x = x;
+                    this.y = y;
+                    this.color = color;
+                    this.radius = radius;
+                    this.velocity = velocity;
+                    this.alpha = 1;
+                    this.gravity = 0.08;
+                    this.friction = 0.99;
+                }
+                draw() {
+                    if(this.alpha <= 0) return;
+                    ctx.save();
+                    ctx.globalAlpha = this.alpha;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                    ctx.restore();
+                }
+                update() {
+                    this.velocity.x *= this.friction;
+                    this.velocity.y *= this.friction;
+                    this.velocity.y += this.gravity;
+                    this.x += this.velocity.x;
+                    this.y += this.velocity.y;
+                    this.alpha -= 0.012;
+                    return this.alpha > 0;
+                }
+            }
+            
+            function createFirework(x, y, customColor = null) {
+                const colors = ['#ff6680', '#ff8c9e', '#ffb347', '#ff6f91', '#ff98b9', '#ffb7c5', '#ff5f82', '#fd7e9c'];
+                const baseColor = customColor || colors[Math.floor(Math.random() * colors.length)];
+                const particleCount = 68 + Math.floor(Math.random() * 48);
+                for(let i = 0; i < particleCount; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 4.2 + 1.6;
+                    const vx = Math.cos(angle) * speed * (Math.random() * 1.2);
+                    const vy = Math.sin(angle) * speed * (Math.random() * 1.2);
+                    const radius = Math.random() * 4 + 2;
+                    const particle = new Particle(x, y, baseColor, radius, { x: vx, y: vy });
+                    particles.push(particle);
+                }
+                // 添加金粉效果
+                for(let i=0;i<20;i++) {
+                    const rad = Math.random() * 3 + 1.5;
+                    const goldColor = '#ffdd99';
+                    const angle2 = Math.random() * Math.PI * 2;
+                    const sp = Math.random() * 3.2 + 1.2;
+                    const p = new Particle(x, y, goldColor, rad, { x: Math.cos(angle2)*sp, y: Math.sin(angle2)*sp });
+                    particles.push(p);
+                }
+            }
+            
+            function animateFireworks() {
+                if(!ctx) return;
+                ctx.clearRect(0, 0, width, height);
+                for(let i=0; i<particles.length; i++) {
+                    const alive = particles[i].update();
+                    particles[i].draw();
+                    if(!alive) {
+                        particles.splice(i,1);
+                        i--;
+                    }
+                }
+                if(particles.length > 0) {
+                    animationId = requestAnimationFrame(animateFireworks);
+                } else {
+                    if(animationId) cancelAnimationFrame(animationId);
+                    animationId = null;
+                }
+            }
+            
+            function burstFireworks(x, y, count = 1, customColor = null) {
+                for(let i=0;i<count;i++) {
+                    const offsetX = (Math.random() - 0.5) * 70;
+                    const offsetY = (Math.random() - 0.5) * 60;
+                    createFirework(x + offsetX, y + offsetY, customColor);
+                }
+                if(animationId === null && particles.length > 0) animateFireworks();
+                else if(particles.length > 0 && !animationId) animateFireworks();
+                else if(animationId === null && particles.length === 0 && count > 0) animateFireworks();
+            }
+            
+            function startRomanceFireworks() {
+                for(let i=0;i<14;i++) {
+                    setTimeout(() => {
+                        const rx = width * (0.2 + Math.random() * 0.6);
+                        const ry = height * (0.3 + Math.random() * 0.55);
+                        burstFireworks(rx, ry, 1, '#ff7b99');
+                    }, i * 120);
+                }
+                setTimeout(() => {
+                    for(let i=0;i<10;i++) {
+                        setTimeout(() => {
+                            const rx = width/2 + (Math.random() - 0.5)*200;
+                            const ry = height*0.4 + Math.random()*140;
+                            burstFireworks(rx, ry, 1, '#ff98b9');
+                        }, i * 100);
+                    }
+                }, 500);
+                setTimeout(() => {
+                    for(let i=0;i<8;i++) {
+                        burstFireworks(width/2 + (Math.random()-0.5)*160, height/3 + Math.random()*170, 1, '#ffc085');
+                    }
+                }, 1000);
+            }
+            
+            // 爱心雨飘落
+            function rainHearts() {
+                for(let i=0;i<60;i++) {
+                    setTimeout(() => {
+                        const heartDiv = document.createElement('div');
+                        const heartList = ['💗', '💖', '❤️', '💝', '💘', '💓', '💞', '🌸', '🌹'];
+                        heartDiv.innerHTML = heartList[Math.floor(Math.random()*heartList.length)];
+                        heartDiv.style.position = 'fixed';
+                        heartDiv.style.fontSize = (Math.random() * 28 + 18) + 'px';
+                        heartDiv.style.left = Math.random() * window.innerWidth + 'px';
+                        heartDiv.style.bottom = '-30px';
+                        heartDiv.style.zIndex = '1000';
+                        heartDiv.style.pointerEvents = 'none';
+                        heartDiv.style.transition = 'all 2.9s cubic-bezier(0.2, 0.8, 0.4, 1)';
+                        heartDiv.style.opacity = '0.92';
+                        document.body.appendChild(heartDiv);
+                        setTimeout(() => {
+                            heartDiv.style.transform = `translateY(-${window.innerHeight + 100}px) rotate(${Math.random() * 70 - 35}deg)`;
+                            heartDiv.style.opacity = '0';
+                        }, 20);
+                        setTimeout(() => heartDiv.remove(), 3100);
+                    }, i * 38);
+                }
+            }
+            
+            // ---------- 告白文案库 (在一起后的甜言蜜语) ----------
+            const sweetMessages = [
+                "💕 和你在一起的每一天都像诗一样，简简单单却满是心动。",
+                "🌹 你是我的最佳主角，也是我往后余生的唯一答案。",
+                "✨ 世界再大，走到哪里都是你。有你陪伴，万物皆甜。",
+                "🍰 遇见你之前我向往山海，遇见你之后你就是山海。",
+                "💌 谢谢你成为我的另一半，让我相信爱是永恒的进行时。",
+                "🌟 我们还要一起看无数次日落，让岁月见证我们的爱。",
+                "💖 恋爱纪念日提醒我：你是我最珍贵的选择和幸运。",
+                "🌸 朝朝暮暮，终与你；岁岁年年，皆是你。"
+            ];
+            
+            function showRandomSweetMessage(isSpecial = false) {
+                const replyDiv = document.getElementById('replyMsg');
+                if(isSpecial) {
+                    const days = computeDaysTogether();
+                    replyDiv.innerHTML = `<span>🎉🎂</span> 宝贝！这是我们在一起的第 ${days} 天，每一天都更爱你！ 🌹 和你在一起，就是最好的礼物。 <span>💖💖</span>`;
+                } else {
+                    const randomMsg = sweetMessages[Math.floor(Math.random() * sweetMessages.length)];
+                    replyDiv.innerHTML = `<span>🥰</span> ${randomMsg} <span>🥰</span>`;
+                }
+                // 添加轻烟花+爱心飘落
+                const xPos = width/2;
+                const yPos = height - 80;
+                burstFireworks(xPos, yPos, 1, '#ff90aa');
+                rainHearts();
+            }
+            
+            // ---------- 按钮事件 ----------
+            const dailyBtn = document.getElementById('dailyConfessionBtn');
+            const surpriseBtn = document.getElementById('sweetSurpriseBtn');
+            
+            dailyBtn.addEventListener('click', () => {
+                showRandomSweetMessage(false);
+                // 额外小烟花绽放
+                const randX = Math.random() * width;
+                const randY = Math.random() * (height * 0.6) + 50;
+                burstFireworks(randX, randY, 1, '#ffa5bc');
+                // 漂浮气泡文字
+                createFloatingWord('💗 爱你 💗');
+            });
+            
+            surpriseBtn.addEventListener('click', () => {
+                // 大惊喜：浪漫烟花 + 爱心暴雨 + 专属纪念日告白
+                showRandomSweetMessage(true);
+                startRomanceFireworks();
+                rainHearts();
+                // 额外出现漂浮祝福
+                for(let i=0;i<12;i++) {
+                    setTimeout(() => {
+                        const blessings = ['✨ 永远相守 ✨', '💞 白首不离 💞', '🌸 甜蜜一辈子 🌸', '💖 每日心動 💖'];
+                        const word = blessings[Math.floor(Math.random()*blessings.length)];
+                        createFloatingWord(word);
+                    }, i * 180);
+                }
+                // 轻微改变卡片呼吸感
+                const card = document.querySelector('.card');
+                card.style.transform = 'scale(1.01)';
+                setTimeout(() => card.style.transform = '', 350);
+                // 动态改变显示天数的样式闪烁
+                const daysSpan = document.getElementById('daysCounter');
+                daysSpan.style.transform = 'scale(1.1)';
+                setTimeout(() => daysSpan.style.transform = '', 400);
+            });
+            
+            function createFloatingWord(text) {
+                const floatWord = document.createElement('div');
+                floatWord.innerText = text;
+                floatWord.style.position = 'fixed';
+                floatWord.style.left = Math.random() * (window.innerWidth - 100) + 20 + 'px';
+                floatWord.style.bottom = '10px';
+                floatWord.style.fontSize = '1.7rem';
+                floatWord.style.fontWeight = 'bold';
+                floatWord.style.color = '#e86382';
+                floatWord.style.textShadow = '0 0 4px #fff0f0';
+                floatWord.style.zIndex = '1002';
+                floatWord.style.pointerEvents = 'none';
+                floatWord.style.fontFamily = 'cursive';
+                floatWord.style.whiteSpace = 'nowrap';
+                floatWord.style.transition = 'all 3s ease-out';
+                floatWord.style.opacity = '1';
+                document.body.appendChild(floatWord);
+                setTimeout(() => {
+                    floatWord.style.transform = `translateY(-${window.innerHeight + 80}px) rotate(6deg)`;
+                    floatWord.style.opacity = '0';
+                }, 20);
+                setTimeout(() => floatWord.remove(), 3200);
+            }
+            
+            // 卡片点击小互动（甜蜜加成）
+            document.querySelector('.card').addEventListener('click', (e) => {
+                if(e.target === dailyBtn || e.target === surpriseBtn) return;
+                const smallGifts = ["💋 啵啵", "❤️ 抱紧你", "🌸 今天更爱你了", "🍬 甜度满分", "🌙 月亮代表我的心"];
+                const randomTxt = smallGifts[Math.floor(Math.random()*smallGifts.length)];
+                const replyDiv = document.getElementById('replyMsg');
+                replyDiv.innerHTML = `<span>💞</span> ${randomTxt} <span>💞</span>`;
+                setTimeout(() => {
+                    if(replyDiv.innerHTML.includes("啵啵") || replyDiv.innerHTML.includes("抱紧")) {
+                        // 温和恢复默认但不强制
+                    }
+                }, 2200);
+                if(e.clientX && e.clientY) {
+                    burstFireworks(e.clientX, e.clientY, 0, '#ffb7c5');
+                } else {
+                    burstFireworks(width/2, height-50, 0, '#ffb7c5');
+                }
+                // 迷你爱心
+                const mini = document.createElement('div');
+                mini.innerHTML = '💕';
+                mini.style.position = 'fixed';
+                mini.style.left = (e.clientX || width/2) + 'px';
+                mini.style.top = (e.clientY || height-60) + 'px';
+                mini.style.fontSize = '30px';
+                mini.style.pointerEvents = 'none';
+                mini.style.zIndex = '1003';
+                mini.style.transition = 'all 0.7s';
+                mini.style.opacity = '1';
+                document.body.appendChild(mini);
+                setTimeout(() => {
+                    mini.style.transform = 'translateY(-45px) scale(1.4)';
+                    mini.style.opacity = '0';
+                }, 20);
+                setTimeout(() => mini.remove(), 700);
+            });
+            
+            // 自动刷新纪念日天数，以及每天一温馨提醒 (温柔)
+            setInterval(() => {
+                const newDays = computeDaysTogether();
+                const currentDaysSpan = document.getElementById('daysCounter');
+                if(currentDaysSpan && parseInt(currentDaysSpan.innerText) !== newDays) {
+                    updateDaysDisplay();
+                    // 仅在跨天时温馨提醒一下
+                    const replyDiv = document.getElementById('replyMsg');
+                    replyDiv.innerHTML = `<span>🎂✨</span> 我们在一起的第 ${newDays} 天！每一天都爱你更多 ✨🎂`;
+                    setTimeout(() => {
+                        if(replyDiv.innerHTML.includes("每一天都爱你更多")) {
+                            // 可选停留片刻再随机一条，不强制
+                        }
+                    }, 4000);
+                    rainHearts();
+                }
+            }, 3600000); // 每小时检测跨天
+            
+            // 页面加载完毕特效
+            setTimeout(() => {
+                const daysNum = computeDaysTogether();
+                const replyDiv = document.getElementById('replyMsg');
+                replyDiv.innerHTML = `<span>💖💖</span> 今天是我们的第 ${daysNum} 天，遇见你，是我最美的意外。 <span>💖💖</span>`;
+                // 小烟花欢迎
+                burstFireworks(width/2, height/2, 1, '#ff8aaa');
+            }, 500);
+        })();
+    </script>
+</body>
 </html>
